@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace ITI.Models
 {
-    internal class Instructor
+    public class Instructor
     {
         public int InstructorId { get; set; }
         public string InstructorName { get; set; }
@@ -23,6 +23,8 @@ namespace ITI.Models
         public int Dept_ID { get; set; }
         [InverseProperty(nameof(Department.Instructors))]
         public Department TeachingDepartment { get; set; } = null!;
+        [InverseProperty(nameof(Course_Inst__.Instructor))]
+        public ICollection<Course_Inst__> Course_Inst__s { get; set; } = new HashSet<Course_Inst__>();
     }
 
 }

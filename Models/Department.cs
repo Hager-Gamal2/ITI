@@ -10,7 +10,7 @@ namespace ITI.Models
 
 
 
-    internal class Department
+    public class Department
     {
         public int DeptId { get; set; }
         public string DeptName { get; set; }
@@ -26,7 +26,7 @@ namespace ITI.Models
 
         // Teaching Instructors (One-to-Many)
         [InverseProperty(nameof(Instructor.TeachingDepartment))]
-        public ICollection<Instructor> Instructors { get; set; } = new List<Instructor>();
+        public ICollection<Instructor> Instructors { get; set; } = new HashSet<Instructor>();
     }
 
 }

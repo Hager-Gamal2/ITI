@@ -8,11 +8,11 @@ using System.Threading.Tasks;
 
 namespace ITI.Models
 {
-    internal class Topic
+    public class Topic
     {
         public int TopicId { get; set; }
         public string TopicName { get; set; }
         [InverseProperty(nameof(Course.CourseTopic))]
-        public ICollection<Course> Courses { get; set; } = new List<Course>();
+        public ICollection<Course> Courses { get; set; } = new HashSet<Course>();
     }
 }

@@ -28,5 +28,8 @@ namespace ITI.Data
 
         public DbSet<Topic> Topics { get; set; }
 
+        public DbSet<Stud_Course> Stud_Courses { get; set; }
+        public DbSet<Course_Inst__> Course_Insts { get; set; }
+
     }
 }

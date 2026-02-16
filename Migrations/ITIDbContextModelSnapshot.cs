@@ -51,6 +51,33 @@ namespace ITI.Migrations
                     b.ToTable("Courses");
                 });
 
+            modelBuilder.Entity("ITI.Models.Course_Inst__", b =>
+                {
+                    b.Property<int>("Course_ID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Inst_ID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CourseId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Evaluate")
+                        .HasMaxLength(10)
+                        .HasColumnType("int");
+
+                    b.Property<int>("InstructorId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Course_ID", "Inst_ID");
+
+                    b.HasIndex("CourseId");
+
+                    b.HasIndex("InstructorId");
+
+                    b.ToTable("Course_Insts");
+                });
+
             modelBuilder.Entity("ITI.Models.Department", b =>
                 {
                     b.Property<int>("DeptId")
@@ -111,6 +138,33 @@ namespace ITI.Migrations
                     b.HasIndex("Dept_ID");
 
                     b.ToTable("Instructors");
+                });
+
+            modelBuilder.Entity("ITI.Models.Stud_Course", b =>
+                {
+                    b.Property<int>("Stud_Id")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Course_Id")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Grade")
+                        .HasMaxLength(100)
+                        .HasColumnType("int");
+
+                    b.Property<int>("StuCourseCourseId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("StudentStdId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Stud_Id", "Course_Id");
+
+                    b.HasIndex("StuCourseCourseId");
+
+                    b.HasIndex("StudentStdId");
+
+                    b.ToTable("Stud_Courses");
                 });
 
             modelBuilder.Entity("ITI.Models.Student", b =>
@@ -183,6 +237,25 @@ namespace ITI.Migrations
                     b.Navigation("CourseTopic");
                 });
 
+            modelBuilder.Entity("ITI.Models.Course_Inst__", b =>
+                {
+                    b.HasOne("ITI.Models.Course", "Course")
+                        .WithMany("Course_Inst__s")
+                        .HasForeignKey("CourseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ITI.Models.Instructor", "Instructor")
+                        .WithMany("Course_Inst__s")
+                        .HasForeignKey("InstructorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Course");
+
+                    b.Navigation("Instructor");
+                });
+
             modelBuilder.Entity("ITI.Models.Department", b =>
                 {
                     b.HasOne("ITI.Models.Instructor", "Instructor")
@@ -203,6 +276,25 @@ namespace ITI.Migrations
                     b.Navigation("TeachingDepartment");
                 });
 
+            modelBuilder.Entity("ITI.Models.Stud_Course", b =>
+                {
+                    b.HasOne("ITI.Models.Course", "StuCourse")
+                        .WithMany("Stud_Courses")
+                        .HasForeignKey("StuCourseCourseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("ITI.Models.Student", "Student")
+                        .WithMany("Stud_Courses")
+                        .HasForeignKey("StudentStdId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("StuCourse");
+
+                    b.Navigation("Student");
+                });
+
             modelBuilder.Entity("ITI.Models.Student", b =>
                 {
                     b.HasOne("ITI.Models.Department", "StuDepartment")
@@ -214,6 +306,13 @@ namespace ITI.Migrations
                     b.Navigation("StuDepartment");
                 });
 
+            modelBuilder.Entity("ITI.Models.Course", b =>
+                {
+                    b.Navigation("Course_Inst__s");
+
+                    b.Navigation("Stud_Courses");
+                });
+
             modelBuilder.Entity("ITI.Models.Department", b =>
                 {
                     b.Navigation("Instructors");
@@ -223,7 +322,14 @@ namespace ITI.Migrations
 
             modelBuilder.Entity("ITI.Models.Instructor", b =>
                 {
+                    b.Navigation("Course_Inst__s");
+
                     b.Navigation("HeadOfDepartment");
+                });
+
+            modelBuilder.Entity("ITI.Models.Student", b =>
+                {
+                    b.Navigation("Stud_Courses");
                 });
 
             modelBuilder.Entity("ITI.Models.Topic", b =>
