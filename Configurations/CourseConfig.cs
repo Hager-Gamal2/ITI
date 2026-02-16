@@ -26,7 +26,11 @@ namespace ITI.Configurations
             builder.Property(c => c.Description)
                 .HasMaxLength(500)
                 .IsRequired(false);
-
+            builder.HasOne(c => c.CourseTopic)
+                .WithMany(t => t.Courses)
+                .HasForeignKey(c => c.Top_ID)
+                .OnDelete(DeleteBehavior.NoAction)
+                .IsRequired();
         }
     }
 }

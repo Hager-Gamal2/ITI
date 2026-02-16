@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace ITI.Migrations
 {
     [DbContext(typeof(ITIDbContext))]
-    [Migration("20260214145848_Create Instructor")]
-    partial class CreateInstructor
+    [Migration("20260216013838_RelationShip 01 ")]
+    partial class RelationShip01
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -62,7 +62,14 @@ namespace ITI.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
+                    b.Property<int?>("Ins_ID")
+                        .HasColumnType("int");
+
                     b.HasKey("DeptId");
+
+                    b.HasIndex("Ins_ID")
+                        .IsUnique()
+                        .HasFilter("[Ins_ID] IS NOT NULL");
 
                     b.ToTable("Departments");
                 });
@@ -78,6 +85,9 @@ namespace ITI.Migrations
                     b.Property<string>("Address")
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
+
+                    b.Property<int>("Dept_ID")
+                        .HasColumnType("int");
 
                     b.Property<decimal>("HourRateBouns")
                         .ValueGeneratedOnAdd()
@@ -95,6 +105,8 @@ namespace ITI.Migrations
                         .HasColumnType("decimal(10,2)");
 
                     b.HasKey("InstructorId");
+
+                    b.HasIndex("Dept_ID");
 
                     b.ToTable("Instructors");
                 });
@@ -115,6 +127,9 @@ namespace ITI.Migrations
                     b.Property<int>("Age")
                         .HasColumnType("int");
 
+                    b.Property<int>("Dep_Id")
+                        .HasColumnType("int");
+
                     b.Property<string>("FName")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -129,7 +144,73 @@ namespace ITI.Migrations
 
                     b.HasKey("StdId");
 
+                    b.HasIndex("Dep_Id");
+
                     b.ToTable("Students");
+                });
+
+            modelBuilder.Entity("ITI.Models.Topic", b =>
+                {
+                    b.Property<int>("TopicId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TopicId"));
+
+                    b.Property<string>("TopicName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("TopicId");
+
+                    b.HasIndex("TopicName")
+                        .IsUnique();
+
+                    b.ToTable("Topics");
+                });
+
+            modelBuilder.Entity("ITI.Models.Department", b =>
+                {
+                    b.HasOne("ITI.Models.Instructor", "Instructor")
+                        .WithOne("HeadOfDepartment")
+                        .HasForeignKey("ITI.Models.Department", "Ins_ID");
+
+                    b.Navigation("Instructor");
+                });
+
+            modelBuilder.Entity("ITI.Models.Instructor", b =>
+                {
+                    b.HasOne("ITI.Models.Department", "TeachingDepartment")
+                        .WithMany("Instructors")
+                        .HasForeignKey("Dept_ID")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("TeachingDepartment");
+                });
+
+            modelBuilder.Entity("ITI.Models.Student", b =>
+                {
+                    b.HasOne("ITI.Models.Department", "StuDepartment")
+                        .WithMany("Students")
+                        .HasForeignKey("Dep_Id")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("StuDepartment");
+                });
+
+            modelBuilder.Entity("ITI.Models.Department", b =>
+                {
+                    b.Navigation("Instructors");
+
+                    b.Navigation("Students");
+                });
+
+            modelBuilder.Entity("ITI.Models.Instructor", b =>
+                {
+                    b.Navigation("HeadOfDepartment");
                 });
 #pragma warning restore 612, 618
         }

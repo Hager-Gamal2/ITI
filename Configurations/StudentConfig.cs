@@ -29,8 +29,12 @@ namespace ITI.Configurations
                 .HasMaxLength(200);
              builder.Property(S => S.Age)
                 .IsRequired();
-           
 
+            builder.HasOne(s => s.StuDepartment)
+                .WithMany(d => d.Students)
+                .HasForeignKey(s => s.Dep_Id)
+                .OnDelete(DeleteBehavior.NoAction)
+                .IsRequired();
         }
     }
   }

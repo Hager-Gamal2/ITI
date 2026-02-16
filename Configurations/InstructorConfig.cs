@@ -22,6 +22,11 @@ namespace ITI.Configurations
                 .IsRequired(false);
             builder.Property(I => I.HourRateBouns).HasPrecision(10, 2)
                 .HasDefaultValue(0);
+            builder.HasOne(i => i.TeachingDepartment)
+                .WithMany(d => d.Instructors)
+                .HasForeignKey(i => i.Dept_ID)
+                .OnDelete(DeleteBehavior.NoAction)
+                .IsRequired();
 
         }
     }
